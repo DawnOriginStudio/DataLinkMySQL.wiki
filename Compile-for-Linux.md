@@ -2,7 +2,7 @@ Each Linux distribution has a different MariaDB Connector/C, and .Build.cs canno
 
 Download MariaDB Connector/C for your Linux: https://mariadb.com/downloads/connectors/connectors-data-access/c-connector/
 
-Place in DataLinkMySQL\Source\ThirdParty\libmariadb, just like:
+Place in DataLinkMySQL\Source\ThirdParty\libmariadb, and rename it as:
 
 | Folder | Linux Distribution | Architecture |
 | --- | --- | --- |
@@ -38,3 +38,18 @@ if (Target.Architecture == UnrealArch.X64)
 }
 ```
 Replace rhel8-aarch64 and rhel8-amd64 by your folder name.
+
+If your Linux distribution is Ubuntu 22.04:
+```
+string LinuxSDKPath = "";
+
+if (Target.Architecture == UnrealArch.Arm64)
+{
+    LinuxSDKPath = Path.Combine(PluginPath, "Source", "ThirdParty", "libmariadb", "jammy-aarch64");
+}
+
+if (Target.Architecture == UnrealArch.X64)
+{
+    LinuxSDKPath = Path.Combine(PluginPath, "Source", "ThirdParty", "libmariadb", "jammy-amd64");
+}
+```
