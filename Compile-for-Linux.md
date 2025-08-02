@@ -12,13 +12,21 @@ Place in DataLinkMySQL\Source\ThirdParty\libmariadb, just like:
 Modify DataLinkMySQL.Build.cs, for Linux
 `
 string LinuxSDKPath = "";
+
 if (Target.Architecture == UnrealArch.Arm64)
+
 {
+
     LinuxSDKPath = Path.Combine(PluginPath, "Source", "ThirdParty", "libmariadb", "rhel8-aarch64");
+
 }
+
 if (Target.Architecture == UnrealArch.X64)
+
 {
+
     LinuxSDKPath = Path.Combine(PluginPath, "Source", "ThirdParty", "libmariadb", "rhel8-amd64");
+
 }
 `
 Replace rhel8-aarch64 and rhel8-amd64 by your folder name.
